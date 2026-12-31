@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>寄给明天的星星 · 第一排 01 号</title>
+<meta name="description" content="一张第一排的票，一颗飞往十年后的星星。">
+<meta name="theme-color" content="#10273c">
+<meta name="referrer" content="no-referrer">
+<meta property="og:image" content="https://huangxiangdan.github.io/xiaoyao/cover.jpg">
+<link rel="canonical" href="https://huangxiangdan.github.io/xiaoyao/">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="./stage.css">
+</head>
+<body data-mode="child" data-page="cover" data-hold="">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<defs>
+<symbol id="starLogo" viewBox="0 0 48 48"><path d="M24 3 30 17 45 19 34 29 37 44 24 36 11 44 14 29 3 19 18 17Z" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/><path d="M3 32 40 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M4 12 H20 M13 5 L20 12 13 19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5.5 4.5 Q5.5 1.6 8.6 3.4 L21 10.7 Q23 12 21 13.5 L8.6 20.6 Q5.5 22.4 5.5 19.5 Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><rect x="5" y="3" width="5" height="18" rx="1.6" fill="currentColor"/><rect x="14" y="3" width="5" height="18" rx="1.6" fill="currentColor"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M9 4 2 10 9 16 M2 10 H15 A5 5 0 1 1 15 20 H13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M8 5H21M8 12H21M8 19H21 M3 5h.1 M3 12h.1 M3 19h.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5 19 19 M5 19 19 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</defs></svg>
+<div id="cosmos" aria-hidden="true"></div>
+<main id="room">
+  <section class="stage" aria-label="动画绘本">
+    <canvas id="screen" width="900" height="1600" role="img" aria-label="小女孩坐着纸飞机，和一颗星星一起飞向月亮"></canvas>
+    <div class="trim"></div>
+    <div class="book-title">
+      <div class="brand"><svg><use href="#starLogo"/></svg>星星邮局</div>
+      <h1>寄给明天的星星</h1>
+      <p>夭夭的第一排 · 01 号</p>
+    </div>
+    <div class="start-wrap">
+      <button class="primary" id="start"><svg><use href="#play"/></svg><span>收下我的票</span></button>
+    </div>
+    <div id="controls">
+      <div class="top">
+        <button id="home" class="glass" aria-label="回到封面"><svg><use href="#back"/></svg></button>
+        <span id="sceneLabel" aria-live="polite"></span>
+        <button id="cc" class="glass" aria-pressed="true">词</button>
+      </div>
+      <div class="transport">
+        <button id="toggle" aria-label="播放"><svg><use id="state" href="#play"/></svg></button>
+        <span id="played">00:00</span>
+        <input type="range" id="seek" aria-label="演示进度" min="0" max="270.45" step="0.05" value="0">
+        <span id="length">04:30</span>
+      </div>
+    </div>
+    <div id="choices" hidden>
+      <button id="yes" class="primary"></button>
+      <button id="skip" class="text-button"></button>
+    </div>
+    <div id="end" hidden>
+      <button id="replay" class="primary"><svg><use href="#play"/></svg>再听一次《小夭》</button>
+      <div class="last-row"><button id="homeEnd" class="text-button">回到第一排</button><a href="/blog/2026/12/31/xiao-yao/" class="text-button">读一读《小夭》</a></div>
+    </div>
+    <div id="problem" role="alert" hidden></div>
+  </section>
+</main>
+<audio id="audio" preload="auto" playsinline src="./story.m4a"></audio>
+<noscript>请开启 JavaScript 观看动画。<a href="/blog/2026/12/31/xiao-yao/">也可以阅读《小夭》</a></noscript>
+<script src="./story.js"></script>
+</body>
+</html>
